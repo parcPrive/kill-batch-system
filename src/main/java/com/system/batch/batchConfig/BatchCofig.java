@@ -1,6 +1,8 @@
 package com.system.batch.batchConfig;
 
 import org.springframework.batch.core.configuration.support.DefaultBatchConfiguration;
+import org.springframework.batch.core.converter.JobParametersConverter;
+import org.springframework.batch.core.converter.JsonJobParametersConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
@@ -22,5 +24,10 @@ public class BatchCofig extends DefaultBatchConfiguration {
     @Bean
     public PlatformTransactionManager transactionManager(){
         return new DataSourceTransactionManager(dataSource());
+    }
+
+    @Bean
+    public JobParametersConverter jobParametersConverter(){
+        return new JsonJobParametersConverter();
     }
 }

@@ -26,6 +26,8 @@ dependencies {
     // 롬복 의존성 추가
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
+    // 기존 다른 의존성들...
+    implementation 'org.springframework.boot:spring-boot-starter-json'
 
     runtimeOnly 'com.h2database:h2'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -40,8 +42,7 @@ dependencies {
 }
 
 application {
-	// run 태스크에서만 사용됨
-	mainClass = 'org.springframework.batch.core.launch.support.CommandLineJobRunner'
+    mainClass = 'com.system.batch.KillBatchSystemApplication'
 }
 
 bootRun {
